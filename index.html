@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Cake 🎂</title>
+  <style>
+    body {
+      background: pink;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+    .cake {
+      position: relative;
+      margin: 100px auto;
+      width: 300px;
+      height: 200px;
+      background: #f8c8dc;
+      border-radius: 20px;
+      box-shadow: inset 0 5px #e89bb3;
+    }
+    .candle {
+      position: absolute;
+      bottom: 200px;
+      width: 10px;
+      height: 50px;
+      background: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: -5px;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, yellow 40%, transparent 70%);
+      border-radius: 50%;
+      animation: flicker 0.3s infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(1.2); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Blow the Candles 🎂</h1>
+  <div class="cake" id="cake"></div>
+
+  <script>
+    const cake = document.getElementById("cake");
+
+    // create candles
+    for (let i = 0; i < 5; i++) {
+      const candle = document.createElement("div");
+      candle.className = "candle";
+      candle.style.left = (50 + i*40 - 20) + "px";
+      const flame = document.createElement("div");
+      flame.className = "flame";
+      candle.appendChild(flame);
+
+      candle.onclick = () => {
+        if (flame.style.display === "none") {
+          flame.style.display = "block"; // relight
+        } else {
+          flame.style.display = "none"; // blow out
+        }
+      };
+
+      cake.appendChild(candle);
+    }
+  </script>
+</body>
+</html>
